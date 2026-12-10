@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pramod's Photography Studio — Talegaon Dabhade, Maharashtra</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Instrument Serif & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ink: '#141413',
+            muted: '#5E5D59',
+            paper: '#FFFFFF',
+            warm: '#FAFAFA',
+            stone: '#F5F5F3',
+            hairline: '#E6E5E1',
+            terracotta: '#C85A32',
+            terracottaHover: '#B04B27',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      background-color: #FFFFFF;
+      color: #141413;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: #141413;
+      color: #FFFFFF;
+    }
+
+    /* Interactive 3-Card Fanned-Out Photo Deck */
+    .fan-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.45s ease;
+      will-change: transform;
+      user-select: none;
+    }
+
+    .fan-card[data-pos="center"] {
+      transform: translate(-50%, -50%) rotate(0deg) scale(1);
+      z-index: 20;
+      box-shadow: 0 24px 50px -12px rgba(20, 20, 19, 0.22);
+      cursor: default;
+      filter: brightness(1);
+    }
+
+    .fan-card[data-pos="left"] {
+      transform: translate(calc(-50% - 125px), calc(-50% + 10px)) rotate(-6.5deg) scale(0.9);
+      z-index: 10;
+      box-shadow: 0 14px 32px -10px rgba(20, 20, 19, 0.14);
+      cursor: pointer;
+      filter: brightness(0.94);
+    }
+
+    .fan-card[data-pos="right"] {
+      transform: translate(calc(-50% + 125px), calc(-50% + 10px)) rotate(6.5deg) scale(0.9);
+      z-index: 10;
+      box-shadow: 0 14px 32px -10px rgba(20, 20, 19, 0.14);
+      cursor: pointer;
+      filter: brightness(0.94);
+    }
+
+    .fan-card[data-pos="left"]:hover {
+      transform: translate(calc(-50% - 134px), calc(-50% + 4px)) rotate(-7.5deg) scale(0.92);
+      filter: brightness(1);
+    }
+
+    .fan-card[data-pos="right"]:hover {
+      transform: translate(calc(-50% + 134px), calc(-50% + 4px)) rotate(7.5deg) scale(0.92);
+      filter: brightness(1);
+    }
+
+    @media (max-width: 640px) {
+      .fan-card[data-pos="left"] {
+        transform: translate(calc(-50% - 82px), calc(-50% + 8px)) rotate(-6deg) scale(0.88);
+      }
+      .fan-card[data-pos="right"] {
+        transform: translate(calc(-50% + 82px), calc(-50% + 8px)) rotate(6deg) scale(0.88);
+      }
+      .fan-card[data-pos="left"]:hover {
+        transform: translate(calc(-50% - 86px), calc(-50% + 4px)) rotate(-6.5deg) scale(0.9);
+      }
+      .fan-card[data-pos="right"]:hover {
+        transform: translate(calc(-50% + 86px), calc(-50% + 4px)) rotate(6.5deg) scale(0.9);
+      }
+    }
+
+    /* Camera Viewfinder Corner Brackets on Center Card Only */
+    .vf-brackets {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .fan-card[data-pos="center"] .vf-brackets {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR                                          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+      
+      <!-- Left: Brand Shutter/Frame Mark + Studio Name -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-lg bg-ink text-white flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <span class="block text-sm sm:text-base font-semibold tracking-tight text-ink">Pramod's Photography Studio</span>
+          <span class="hidden sm:block text-[11px] text-muted">Talegaon Dabhade, Pune</span>
+        </div>
+      </a>
+
+      <!-- Center/Right Desktop Navigation Links -->
+      <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#portfolio" class="hover:text-ink transition-colors">Portfolio</a>
+        <a href="#services" class="hover:text-ink transition-colors">Services</a>
+        <a href="#studio" class="hover:text-ink transition-colors">Studio</a>
+        <a href="#reviews" class="hover:text-ink transition-colors">Reviews</a>
+        <a href="#contact" class="hover:text-ink transition-colors">Contact</a>
+      </nav>
+
+      <!-- Far Right: Primary CTA + Mobile Hamburger Button -->
+      <div class="flex items-center gap-2.5">
+        <a 
+          href="#contact" 
+          class="hidden sm:inline-flex items-center justify-center bg-ink hover:bg-neutral-800 text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full transition-colors"
+        >
+          Book a Session
+        </a>
+
+        <button 
+          id="mobile-menu-btn" 
+          type="button" 
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle Navigation Menu"
+          class="md:hidden p-2.5 rounded-lg border border-hairline text-ink hover:bg-stone transition-colors"
+        >
+          <svg id="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-hairline px-4 pt-3 pb-5 space-y-2">
+      <a href="#portfolio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-stone">Portfolio</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-stone">Services</a>
+      <a href="#studio" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-stone">Studio</a>
+      <a href="#reviews" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-stone">Reviews</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-ink hover:bg-stone">Contact</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-nav-link block text-center bg-ink text-white text-sm font-medium py-3 rounded-full">
+          Book a Session
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION (TWO-COLUMN SPLIT WITH 3-CARD FANNED-OUT STACK)       -->
+  <!-- ===================================================================== -->
+  <section id="top" class="bg-warm border-b border-hairline overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Column: Rating Badge, Editorial Headline, CTAs & Quick Info -->
+        <div class="lg:col-span-6 space-y-6 text-left">
+          <!-- Google Rating Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-hairline shadow-2xs">
+            <span class="text-amber-500 text-xs leading-none">★</span>
+            <span class="text-xs font-medium text-ink">4.8 ★ Rated by 483+ Families in Talegaon Dabhade</span>
+          </div>
+
+          <!-- Editorial Headline -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] text-ink leading-[1.08] tracking-tight">
+            Timeless portraits, weddings &amp; milestone memories.
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+            Capturing natural expressions, newborn milestones, and wedding celebrations at our Talegaon Varale Road studio and across Pune.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a 
+              href="https://wa.me/919762163310?text=Hi%20Pramod's%20Photography%20Studio%2C%20I%20would%20like%20to%20inquire%20about%20a%20photoshoot." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-ink hover:bg-neutral-800 text-white text-sm font-medium px-6 py-3.5 rounded-full transition-colors"
+            >
+              <span>Book on WhatsApp</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a 
+              href="#portfolio" 
+              class="inline-flex items-center justify-center bg-white hover:bg-stone text-ink border border-hairline text-sm font-medium px-6 py-3.5 rounded-full transition-colors"
+            >
+              Explore Portfolio
+            </a>
+          </div>
+
+          <!-- Quick Studio Info Row -->
+          <div class="pt-4 border-t border-hairline flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-[13px] text-muted">
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-ink shrink-0">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Talegaon Varale Rd, Talegaon Dabhade
+            </span>
+            <span class="text-neutral-300">•</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Open Daily 10 AM – 8:30 PM
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 3-Card Fanned-Out Vertical Photo Stack -->
+        <div class="lg:col-span-6 flex flex-col items-center">
+          <div 
+            id="hero-fan-deck"
+            aria-label="Featured Studio Photography Stack"
+            class="relative w-full max-w-[500px] h-[360px] sm:h-[430px] flex items-center justify-center"
+          >
+            <!-- Card 0: Golden Traditional Bridal Portrait -->
+            <div 
+              class="fan-card w-[195px] h-[280px] sm:w-[245px] sm:h-[350px] rounded-[16px] overflow-hidden bg-stone border border-white/60"
+              data-index="0"
+              data-pos="left"
+              role="button"
+              tabindex="0"
+              aria-label="View Bridal Couture Portrait"
+            >
+              <img 
+                src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?auto=format&fit=crop&w=800&q=85" 
+                onerror="this.src='https://placehold.co/600x850/F5F5F3/141413?text=Bridal+Portrait'"
+                alt="Traditional Golden Indian Bridal Portrait" 
+                class="w-full h-full object-cover pointer-events-none"
+              />
+              <!-- Camera Viewfinder L-Brackets -->
+              <div class="vf-brackets pointer-events-none absolute inset-3.5">
+                <span class="absolute top-0 left-0 w-3.5 h-3.5 border-t-[1.5px] border-l-[1.5px] border-white/90"></span>
+                <span class="absolute top-0 right-0 w-3.5 h-3.5 border-t-[1.5px] border-r-[1.5px] border-white/90"></span>
+                <span class="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-[1.5px] border-l-[1.5px] border-white/90"></span>
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-[1.5px] border-r-[1.5px] border-white/90"></span>
+              </div>
+            </div>
+
+            <!-- Card 1: Center Candlelight Bridal Portrait (Active Default) -->
+            <div 
+              class="fan-card w-[195px] h-[280px] sm:w-[245px] sm:h-[350px] rounded-[16px] overflow-hidden bg-stone border border-white/60"
+              data-index="1"
+              data-pos="center"
+              role="button"
+              tabindex="0"
+              aria-label="Featured Red Bridal Candlelight Portrait"
+            >
+              <img 
+                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=850&q=85" 
+                onerror="this.src='https://placehold.co/600x850/F5F5F3/141413?text=Wedding+Story'"
+                alt="Indian Bridal Portrait in Red Saree with Warm Candlelight" 
+                class="w-full h-full object-cover pointer-events-none"
+              />
+              <!-- Camera Viewfinder L-Brackets -->
+              <div class="vf-brackets pointer-events-none absolute inset-3.5">
+                <span class="absolute top-0 left-0 w-3.5 h-3.5 border-t-[1.5px] border-l-[1.5px] border-white/90"></span>
+                <span class="absolute top-0 right-0 w-3.5 h-3.5 border-t-[1.5px] border-r-[1.5px] border-white/90"></span>
+                <span class="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-[1.5px] border-l-[1.5px] border-white/90"></span>
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-[1.5px] border-r-[1.5px] border-white/90"></span>
+              </div>
+            </div>
+
+            <!-- Card 2: Kids & Newborn Studio Milestone Portrait -->
+            <div 
+              class="fan-card w-[195px] h-[280px] sm:w-[245px] sm:h-[350px] rounded-[16px] overflow-hidden bg-stone border border-white/60"
+              data-index="2"
+              data-pos="right"
+              role="button"
+              tabindex="0"
+              aria-label="View Kids and Newborn Milestone Portrait"
+            >
+              <img 
+                src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=85" 
+                onerror="this.src='https://placehold.co/600x850/F5F5F3/141413?text=Kids+Milestone'"
+                alt="Kids and Family Milestone Portrait at Pramod's Photography Studio" 
+                class="w-full h-full object-cover pointer-events-none"
+              />
+              <!-- Camera Viewfinder L-Brackets -->
+              <div class="vf-brackets pointer-events-none absolute inset-3.5">
+                <span class="absolute top-0 left-0 w-3.5 h-3.5 border-t-[1.5px] border-l-[1.5px] border-white/90"></span>
+                <span class="absolute top-0 right-0 w-3.5 h-3.5 border-t-[1.5px] border-r-[1.5px] border-white/90"></span>
+                <span class="absolute bottom-0 left-0 w-3.5 h-3.5 border-b-[1.5px] border-l-[1.5px] border-white/90"></span>
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 border-b-[1.5px] border-r-[1.5px] border-white/90"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtle Deck Controls & Caption Below Fan Stack -->
+          <div class="flex items-center gap-4 mt-2">
+            <button 
+              id="deck-prev" 
+              type="button" 
+              aria-label="Previous Featured Photo"
+              class="w-8 h-8 rounded-full border border-hairline bg-white hover:bg-stone flex items-center justify-center text-xs text-ink transition-colors"
+            >
+              ←
+            </button>
+            <div class="flex items-center gap-2" role="tablist" aria-label="Featured photo selector">
+              <button type="button" data-dot="0" aria-label="Select photo 1" class="deck-dot w-2 h-2 rounded-full bg-neutral-300 transition-all"></button>
+              <button type="button" data-dot="1" aria-label="Select photo 2" class="deck-dot w-5 h-2 rounded-full bg-ink transition-all"></button>
+              <button type="button" data-dot="2" aria-label="Select photo 3" class="deck-dot w-2 h-2 rounded-full bg-neutral-300 transition-all"></button>
+            </div>
+            <button 
+              id="deck-next" 
+              type="button" 
+              aria-label="Next Featured Photo"
+              class="w-8 h-8 rounded-full border border-hairline bg-white hover:bg-stone flex items-center justify-center text-xs text-ink transition-colors"
+            >
+              →
+            </button>
+          </div>
+          <p id="deck-caption" class="mt-2.5 text-xs text-muted">
+            Candlelight Bridal Portrait • Click side cards to browse
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. SELECTED PORTFOLIO SECTION (#portfolio)                            -->
+  <!-- ===================================================================== -->
+  <section id="portfolio" class="py-20 sm:py-24 bg-paper border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header + Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-muted mb-2">Selected Portfolio</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">
+            Stories framed with warmth &amp; clarity.
+          </h2>
+        </div>
+
+        <!-- Minimal Filter Tabs -->
+        <div role="tablist" aria-label="Filter Portfolio" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="all" class="portfolio-tab active px-4 py-2 rounded-full text-xs font-medium bg-ink text-white transition-colors">
+            All Work
+          </button>
+          <button type="button" data-filter="kids" class="portfolio-tab px-4 py-2 rounded-full text-xs font-medium bg-stone text-muted hover:text-ink transition-colors">
+            Kids &amp; Newborn
+          </button>
+          <button type="button" data-filter="weddings" class="portfolio-tab px-4 py-2 rounded-full text-xs font-medium bg-stone text-muted hover:text-ink transition-colors">
+            Weddings
+          </button>
+          <button type="button" data-filter="portraits" class="portfolio-tab px-4 py-2 rounded-full text-xs font-medium bg-stone text-muted hover:text-ink transition-colors">
+            Portraits
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Curated Photography Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Populated dynamically by JavaScript -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. SERVICES & PACKAGES SECTION (#services)                            -->
+  <!-- ===================================================================== -->
+  <section id="services" class="py-20 sm:py-24 bg-warm border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-2xl mb-12">
+        <p class="text-xs font-semibold uppercase tracking-widest text-muted mb-2">Services &amp; Sessions</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">
+          Tailored photography for every chapter.
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-muted">
+          Whether it is your baby's first milestone, a traditional Maharashtrian wedding, or urgent visa prints, every session is handled with personal care.
+        </p>
+      </div>
+
+      <!-- 4-Card Grid on #F5F5F3 Stone Surface -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Service Card 1 -->
+        <article class="bg-stone border border-hairline rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-neutral-300 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-ink">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2a5 5 0 0 1 5 5v2a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z"></path>
+                  <path d="M4 21v-2a7 7 0 0 1 14 0v2"></path>
+                </svg>
+              </span>
+              <span class="text-xs font-medium text-muted bg-white px-3 py-1 rounded-full border border-hairline">Most Popular</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold text-ink">Kids &amp; Newborn Studio Shoots</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Unhurried, baby-friendly sessions with sanitized props, soft diffused lighting, themed birthday setups, and custom milestone albums.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+            <span class="text-xs text-muted">In-studio • Props included</span>
+            <a 
+              href="https://wa.me/919762163310?text=Hi%20Pramod's%20Photography%20Studio%2C%20I'd%20like%20to%20inquire%20about%20a%20Kids%20%26%20Newborn%20Studio%20Shoot." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="text-xs sm:text-sm font-semibold text-terracotta hover:text-terracottaHover inline-flex items-center gap-1 transition-colors"
+            >
+              <span>Inquire on WhatsApp</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Service Card 2 -->
+        <article class="bg-stone border border-hairline rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-neutral-300 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-ink">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </span>
+              <span class="text-xs font-medium text-muted">Pune &amp; Lonavala</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold text-ink">Wedding &amp; Pre-Wedding Stories</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Full wedding documentation blending candid emotions, traditional rituals, cinematic highlight reels, and archival flush-mount albums.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+            <span class="text-xs text-muted">Full-day &amp; multi-day packages</span>
+            <a 
+              href="https://wa.me/919762163310?text=Hi%20Pramod's%20Photography%20Studio%2C%20I'd%20like%20to%20inquire%20about%20Wedding%20%26%20Pre-Wedding%20photography." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="text-xs sm:text-sm font-semibold text-terracotta hover:text-terracottaHover inline-flex items-center gap-1 transition-colors"
+            >
+              <span>Inquire on WhatsApp</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Service Card 3 -->
+        <article class="bg-stone border border-hairline rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-neutral-300 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-ink">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </span>
+              <span class="text-xs font-medium text-muted">Studio &amp; Outdoor</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold text-ink">Family &amp; Maternity Portraits</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Timeless multi-generational family portraits and elegant maternity sessions in our climate-controlled studio or scenic outdoor locations.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+            <span class="text-xs text-muted">Retouched digital &amp; framed prints</span>
+            <a 
+              href="https://wa.me/919762163310?text=Hi%20Pramod's%20Photography%20Studio%2C%20I'd%20like%20to%20inquire%20about%20Family%20%26%20Maternity%20Portraits." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="text-xs sm:text-sm font-semibold text-terracotta hover:text-terracottaHover inline-flex items-center gap-1 transition-colors"
+            >
+              <span>Inquire on WhatsApp</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Service Card 4 -->
+        <article class="bg-stone border border-hairline rounded-2xl p-7 sm:p-8 flex flex-col justify-between hover:border-neutral-300 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-10 h-10 rounded-xl bg-white border border-hairline flex items-center justify-center text-ink">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <line x1="7" y1="9" x2="17" y2="9"></line>
+                  <line x1="7" y1="13" x2="13" y2="13"></line>
+                </svg>
+              </span>
+              <span class="text-xs font-medium text-muted">Same-Day Delivery</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-semibold text-ink">Commercial, Events &amp; ID Prints</h3>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Product and brand photography, naming ceremonies, corporate events, custom photo framing, and instant international visa/passport prints.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-hairline flex items-center justify-between">
+            <span class="text-xs text-muted">Walk-ins welcome daily</span>
+            <a 
+              href="https://wa.me/919762163310?text=Hi%20Pramod's%20Photography%20Studio%2C%20I'd%20like%20to%20inquire%20about%20Commercial%2C%20Events%20or%20ID%20Prints." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="text-xs sm:text-sm font-semibold text-terracotta hover:text-terracottaHover inline-flex items-center gap-1 transition-colors"
+            >
+              <span>Inquire on WhatsApp</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. STUDIO & CLIENT REVIEWS SECTION (#studio & #reviews)               -->
+  <!-- ===================================================================== -->
+  <section id="studio" class="py-20 sm:py-24 bg-paper border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        
+        <!-- Left Side: Studio Details Card -->
+        <div class="lg:col-span-5 bg-stone border border-hairline rounded-2xl p-7 sm:p-8 space-y-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-muted mb-2">Visit Our Studio</p>
+            <h2 class="font-serif text-3xl text-ink tracking-tight">
+              Pramod's Photography Studio
+            </h2>
+            <p class="mt-2 text-sm text-muted leading-relaxed">
+              Equipped with professional studio strobes, curated baby &amp; family backdrops, and fast on-site photo printing in the heart of Talegaon Dabhade.
+            </p>
+          </div>
+
+          <div class="space-y-4 pt-2 border-t border-hairline text-sm">
+            <div>
+              <p class="text-xs font-medium text-muted">Address</p>
+              <p class="font-medium text-ink mt-0.5">
+                Talegaon Varale Rd, Talegaon Dabhade, Maharashtra 410507
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs font-medium text-muted">Studio Hours</p>
+              <p class="font-medium text-ink mt-0.5">
+                Mon – Sun: 10:00 AM – 8:30 PM
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs font-medium text-muted">Phone &amp; WhatsApp</p>
+              <a href="tel:+919762163310" class="font-medium text-ink hover:text-terracotta transition-colors mt-0.5 inline-block">
+                +91 97621 63310
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a 
+              href="https://www.google.com/maps/place/Pramod's+Photography+Studio/@18.7402029,73.6771919,284m/data=!3m1!1e3!4m6!3m5!1s0x3bc2b18b39c63ae5:0x9b74c90e609f416b!8m2!3d18.7403559!4d73.6779657!16s%2Fg%2F11hb60mv6c" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 bg-ink hover:bg-neutral-800 text-white text-sm font-medium py-3 px-5 rounded-full transition-colors"
+            >
+              <span>Open in Google Maps</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Side: Authentic Client Reviews (#reviews) -->
+        <div id="reviews" class="lg:col-span-7 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-muted mb-2">Client Reviews</p>
+              <h2 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">
+                Trusted by 483+ local families.
+              </h2>
+            </div>
+            <div class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+              <span class="text-amber-500">★★★★★</span>
+              <span>4.8 / 5.0</span>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Review 1 -->
+            <article class="bg-white border border-hairline rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-amber-500 text-xs tracking-wider">★★★★★</span>
+                <span class="text-xs text-muted">Kids &amp; Birthday Shoot</span>
+              </div>
+              <p class="text-sm text-ink leading-relaxed">
+                "We visited Pramod's Photography Studio for our son's first birthday shoot. The team was extraordinarily patient with our toddler, had great props ready, and captured genuine smiles without rushing us."
+              </p>
+              <p class="mt-3 text-xs font-semibold text-muted">— Snehal &amp; Rohan Kulkarni, Talegaon Dabhade</p>
+            </article>
+
+            <!-- Review 2 -->
+            <article class="bg-white border border-hairline rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-amber-500 text-xs tracking-wider">★★★★★</span>
+                <span class="text-xs text-muted">Family Portrait &amp; Framing</span>
+              </div>
+              <p class="text-sm text-ink leading-relaxed">
+                "Clean, well-lit studio with a very polite and cooperative staff. The skin tones and lighting in our family portraits turned out natural and crisp, and they delivered our framed prints right on schedule."
+              </p>
+              <p class="mt-3 text-xs font-semibold text-muted">— Amit Deshmukh, Yashwant Nagar</p>
+            </article>
+
+            <!-- Review 3 -->
+            <article class="bg-white border border-hairline rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-amber-500 text-xs tracking-wider">★★★★★</span>
+                <span class="text-xs text-muted">Newborn &amp; Maternity</span>
+              </div>
+              <p class="text-sm text-ink leading-relaxed">
+                "Hands down the best photography studio in Talegaon. Pramod sir guides poses effortlessly so even camera-shy people feel comfortable. Highly recommended for newborn and family shoots."
+              </p>
+              <p class="mt-3 text-xs font-semibold text-muted">— Priyanka Joshi, Pune</p>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. BOOKING & CONTACT SECTION (#contact)                               -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-20 sm:py-24 bg-warm">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-xs font-semibold uppercase tracking-widest text-muted mb-2">Book a Session</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink tracking-tight">
+          Reserve your date with us.
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-muted">
+          Share your preferred date and shoot type below to send an instant WhatsApp inquiry directly to Pramod's Photography Studio.
+        </p>
+      </div>
+
+      <div class="bg-white border border-hairline rounded-2xl p-6 sm:p-10 shadow-2xs">
+        <form id="booking-form" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="client-name" class="block text-xs font-semibold text-ink mb-1.5">Your Name *</label>
+              <input 
+                type="text" 
+                id="client-name" 
+                required 
+                placeholder="e.g. Neha Patil"
+                class="w-full px-4 py-3 rounded-xl bg-warm border border-hairline text-sm text-ink placeholder:text-neutral-400 focus:outline-none focus:border-ink transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="client-phone" class="block text-xs font-semibold text-ink mb-1.5">Phone / WhatsApp Number *</label>
+              <input 
+                type="tel" 
+                id="client-phone" 
+                required 
+                placeholder="e.g. +91 98220 XXXXX"
+                class="w-full px-4 py-3 rounded-xl bg-warm border border-hairline text-sm text-ink placeholder:text-neutral-400 focus:outline-none focus:border-ink transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="shoot-type" class="block text-xs font-semibold text-ink mb-1.5">Shoot Type</label>
+              <select 
+                id="shoot-type" 
+                class="w-full px-4 py-3 rounded-xl bg-warm border border-hairline text-sm text-ink focus:outline-none focus:border-ink transition-colors"
+              >
+                <option value="Kids & Newborn Studio Shoot">Kids &amp; Newborn Studio Shoot</option>
+                <option value="Wedding & Pre-Wedding Story">Wedding &amp; Pre-Wedding Story</option>
+                <option value="Family & Maternity Portrait">Family &amp; Maternity Portrait</option>
+                <option value="Commercial, Events & ID Prints">Commercial, Events &amp; ID Prints</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="shoot-date" class="block text-xs font-semibold text-ink mb-1.5">Preferred Date</label>
+              <input 
+                type="date" 
+                id="shoot-date" 
+                class="w-full px-4 py-3 rounded-xl bg-warm border border-hairline text-sm text-ink focus:outline-none focus:border-ink transition-colors"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="shoot-notes" class="block text-xs font-semibold text-ink mb-1.5">Notes or Venue Details (Optional)</label>
+            <textarea 
+              id="shoot-notes" 
+              rows="3" 
+              placeholder="Tell us about your event, child's age, or preferred studio timing..."
+              class="w-full px-4 py-3 rounded-xl bg-warm border border-hairline text-sm text-ink placeholder:text-neutral-400 focus:outline-none focus:border-ink transition-colors"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <button 
+              type="submit" 
+              class="flex-1 bg-ink hover:bg-neutral-800 text-white text-sm font-medium py-3.5 px-6 rounded-full transition-colors flex items-center justify-center gap-2"
+            >
+              <span>Send Booking Inquiry on WhatsApp</span>
+              <span>↗</span>
+            </button>
+            <button 
+              type="button" 
+              id="copy-inquiry-btn"
+              class="px-5 py-3.5 rounded-full border border-hairline hover:bg-stone text-xs font-semibold text-ink transition-colors"
+            >
+              Copy Details
+            </button>
+          </div>
+          <p id="copy-feedback" class="hidden text-xs font-medium text-emerald-700 text-center sm:text-left">
+            Booking inquiry copied to your clipboard.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CLEAN MULTI-COLUMN FOOTER                                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-paper border-t border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-hairline">
+        
+        <!-- Col 1: Brand -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-7 h-7 rounded-md bg-ink text-white flex items-center justify-center">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+            </span>
+            <span class="text-sm font-semibold text-ink">Pramod's Photography Studio</span>
+          </div>
+          <p class="text-xs text-muted leading-relaxed">
+            Portrait, kids, newborn, and wedding photography studio serving Talegaon Dabhade, Lonavala, and Pune.
+          </p>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-ink mb-3">Navigation</h3>
+          <ul class="space-y-2 text-xs text-muted">
+            <li><a href="#portfolio" class="hover:text-ink transition-colors">Selected Portfolio</a></li>
+            <li><a href="#services" class="hover:text-ink transition-colors">Services &amp; Sessions</a></li>
+            <li><a href="#studio" class="hover:text-ink transition-colors">Studio Information</a></li>
+            <li><a href="#reviews" class="hover:text-ink transition-colors">Client Reviews</a></li>
+            <li><a href="#contact" class="hover:text-ink transition-colors">Book a Session</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Location & Hours -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-ink mb-3">Location &amp; Hours</h3>
+          <p class="text-xs text-muted leading-relaxed">
+            Talegaon Varale Rd, Talegaon Dabhade,<br />
+            Maharashtra 410507
+          </p>
+          <p class="text-xs text-ink font-medium mt-2">
+            Mon – Sun: 10:00 AM – 8:30 PM
+          </p>
+        </div>
+
+        <!-- Col 4: Connect -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-ink mb-3">Connect</h3>
+          <ul class="space-y-2 text-xs text-muted">
+            <li>
+              <a href="tel:+919762163310" class="hover:text-ink transition-colors">
+                Call: +91 97621 63310
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/919762163310" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">
+                WhatsApp Direct ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/place/Pramod's+Photography+Studio/@18.7402029,73.6771919,284m/data=!3m1!1e3!4m6!3m5!1s0x3bc2b18b39c63ae5:0x9b74c90e609f416b!8m2!3d18.7403559!4d73.6779657!16s%2Fg%2F11hb60mv6c" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">
+                Google Business Profile (4.8★) ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+        <p>© <span id="current-year"></span> Pramod's Photography Studio. All rights reserved.</p>
+        <p>Talegaon Dabhade, Maharashtra</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN PORTFOLIO LIGHTBOX MODAL                                  -->
+  <!-- ===================================================================== -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio Image Viewer" class="fixed inset-0 z-50 hidden bg-white/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-8">
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between">
+      <span id="lb-tag" class="text-xs font-semibold uppercase tracking-wider text-muted"></span>
+      <button id="lb-close" type="button" class="px-4 py-2 rounded-full bg-ink text-white text-xs font-medium hover:bg-neutral-800 transition-colors">
+        Close (Esc)
+      </button>
+    </div>
+
+    <div class="relative max-w-5xl w-full mx-auto flex-1 flex items-center justify-center my-4">
+      <button id="lb-prev" type="button" aria-label="Previous Image" class="absolute left-0 sm:left-2 w-10 h-10 rounded-full bg-white border border-hairline shadow-sm flex items-center justify-center text-ink hover:bg-stone transition-colors">
+        ←
+      </button>
+      <img id="lb-image" src="" alt="" class="max-h-[72vh] max-w-full rounded-2xl object-contain shadow-lg" />
+      <button id="lb-next" type="button" aria-label="Next Image" class="absolute right-0 sm:right-2 w-10 h-10 rounded-full bg-white border border-hairline shadow-sm flex items-center justify-center text-ink hover:bg-stone transition-colors">
+        →
+      </button>
+    </div>
+
+    <div class="max-w-5xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p id="lb-title" class="text-sm sm:text-base font-semibold text-ink"></p>
+      <button id="lb-inquire-btn" type="button" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaHover text-white text-xs font-medium transition-colors">
+        Book a similar shoot →
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT LOGIC                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. Mobile Hamburger Menu Toggle
+    // -----------------------------------------------------------------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      const shouldOpen = forceClose ? false : isHidden;
+
+      mobileMenu.classList.toggle('hidden', !shouldOpen);
+      iconOpen.classList.toggle('hidden', shouldOpen);
+      iconClose.classList.toggle('hidden', !shouldOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // -----------------------------------------------------------------------
+    // 2. Hero 3-Card Fanned-Out Photo Stack Interaction
+    // -----------------------------------------------------------------------
+    const fanCards = document.querySelectorAll('.fan-card');
+    const deckDots = document.querySelectorAll('.deck-dot');
+    const deckCaption = document.getElementById('deck-caption');
+    const deckCaptions = [
+      'Traditional Bridal Couture • Click side cards to browse',
+      'Candlelight Bridal Portrait • Click side cards to browse',
+      'Kids & Milestone Studio Session • Click side cards to browse'
+    ];
+    let activeCardIndex = 1;
+
+    function rotateDeck(newCenterIndex) {
+      activeCardIndex = (newCenterIndex + 3) % 3;
+      const leftIndex = (activeCardIndex + 2) % 3;
+      const rightIndex = (activeCardIndex + 1) % 3;
+
+      fanCards.forEach(card => {
+        const idx = Number(card.dataset.index);
+        if (idx === activeCardIndex) card.dataset.pos = 'center';
+        else if (idx === leftIndex) card.dataset.pos = 'left';
+        else card.dataset.pos = 'right';
+      });
+
+      deckDots.forEach(dot => {
+        const dIdx = Number(dot.dataset.dot);
+        if (dIdx === activeCardIndex) {
+          dot.classList.remove('w-2', 'bg-neutral-300');
+          dot.classList.add('w-5', 'bg-ink');
+        } else {
+          dot.classList.remove('w-5', 'bg-ink');
+          dot.classList.add('w-2', 'bg-neutral-300');
+        }
+      });
+
+      deckCaption.textContent = deckCaptions[activeCardIndex];
+    }
+
+    fanCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = Number(card.dataset.index);
+        if (idx !== activeCardIndex) rotateDeck(idx);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const idx = Number(card.dataset.index);
+          if (idx !== activeCardIndex) rotateDeck(idx);
+        }
+      });
+    });
+
+    deckDots.forEach(dot => {
+      dot.addEventListener('click', () => rotateDeck(Number(dot.dataset.dot)));
+    });
+
+    document.getElementById('deck-prev').addEventListener('click', () => rotateDeck(activeCardIndex - 1));
+    document.getElementById('deck-next').addEventListener('click', () => rotateDeck(activeCardIndex + 1));
+
+    // Touch swipe support on hero deck
+    const heroDeckEl = document.getElementById('hero-fan-deck');
+    let touchStartX = 0;
+    heroDeckEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroDeckEl.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 35) {
+        rotateDeck(diff < 0 ? activeCardIndex + 1 : activeCardIndex - 1);
+      }
+    }, { passive: true });
+
+    // -----------------------------------------------------------------------
+    // 3. Portfolio Grid Filtering & Lightbox Modal
+    // -----------------------------------------------------------------------
+    const portfolioItems = [
+      {
+        title: 'First Birthday Studio Setup',
+        category: 'kids',
+        tag: 'Kids & Newborn',
+        shootType: 'Kids & Newborn Studio Shoot',
+        src: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        title: 'Candlelight Bridal Portrait',
+        category: 'weddings',
+        tag: 'Weddings',
+        shootType: 'Wedding & Pre-Wedding Story',
+        src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        title: 'Soft Light Editorial Portrait',
+        category: 'portraits',
+        tag: 'Portraits',
+        shootType: 'Family & Maternity Portrait',
+        src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        title: 'Toddler Laughter & Candid Play',
+        category: 'kids',
+        tag: 'Kids & Newborn',
+        shootType: 'Kids & Newborn Studio Shoot',
+        src: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        title: 'Maharashtrian Wedding Vows',
+        category: 'weddings',
+        tag: 'Weddings',
+        shootType: 'Wedding & Pre-Wedding Story',
+        src: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        title: 'Maternity & Motherhood Session',
+        category: 'portraits',
+        tag: 'Portraits',
+        shootType: 'Family & Maternity Portrait',
+        src: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=900&q=85'
+      }
+    ];
+
+    let visibleItems = [...portfolioItems];
+    let currentLightboxIdx = 0;
+
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    const portfolioTabs = document.querySelectorAll('.portfolio-tab');
+
+    function renderPortfolioGrid(filter = 'all') {
+      visibleItems = filter === 'all'
+        ? portfolioItems
+        : portfolioItems.filter(item => item.category === filter);
+
+      portfolioGrid.innerHTML = visibleItems.map((item, idx) => `
+        <article class="group cursor-pointer" onclick="openLightbox(${idx})">
+          <div class="relative rounded-2xl overflow-hidden bg-stone border border-hairline aspect-[4/5]">
+            <img 
+              src="${item.src}" 
+              onerror="this.src='https://placehold.co/600x750/F5F5F3/141413?text=${encodeURIComponent(item.title)}'"
+              alt="${item.title}" 
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-xs text-[11px] font-medium text-ink">
+              ${item.tag}
+            </span>
+          </div>
+          <div class="mt-3 flex items-center justify-between px-0.5">
+            <h3 class="text-sm font-semibold text-ink group-hover:text-terracotta transition-colors">${item.title}</h3>
+            <span class="text-xs text-muted">View ↗</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    portfolioTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        portfolioTabs.forEach(t => {
+          t.classList.remove('active', 'bg-ink', 'text-white');
+          t.classList.add('bg-stone', 'text-muted');
+        });
+        tab.classList.add('active', 'bg-ink', 'text-white');
+        tab.classList.remove('bg-stone', 'text-muted');
+        renderPortfolioGrid(tab.dataset.filter);
+      });
+    });
+
+    // Lightbox Controls
+    const lightbox = document.getElementById('lightbox');
+    const lbImage = document.getElementById('lb-image');
+    const lbTitle = document.getElementById('lb-title');
+    const lbTag = document.getElementById('lb-tag');
+    const lbInquireBtn = document.getElementById('lb-inquire-btn');
+
+    function openLightbox(idx) {
+      currentLightboxIdx = idx;
+      updateLightbox();
+      lightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightbox() {
+      const item = visibleItems[currentLightboxIdx];
+      if (!item) return;
+      lbImage.src = item.src;
+      lbImage.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbTag.textContent = item.tag;
+      lbInquireBtn.onclick = () => {
+        closeLightbox();
+        document.getElementById('shoot-type').value = item.shootType;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('client-name').focus(), 450);
+      };
+    }
+
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => {
+      currentLightboxIdx = (currentLightboxIdx - 1 + visibleItems.length) % visibleItems.length;
+      updateLightbox();
+    });
+    document.getElementById('lb-next').addEventListener('click', () => {
+      currentLightboxIdx = (currentLightboxIdx + 1) % visibleItems.length;
+      updateLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
+      if (e.key === 'ArrowRight') document.getElementById('lb-next').click();
+    });
+
+    // -----------------------------------------------------------------------
+    // 4. WhatsApp Booking Form & Clipboard Copy
+    // -----------------------------------------------------------------------
+    function buildWhatsAppMessage() {
+      const name = document.getElementById('client-name').value.trim() || 'Client';
+      const phone = document.getElementById('client-phone').value.trim() || 'Not specified';
+      const shootType = document.getElementById('shoot-type').value;
+      const date = document.getElementById('shoot-date').value || 'Flexible';
+      const notes = document.getElementById('shoot-notes').value.trim();
+
+      let msg = `Hi Pramod's Photography Studio,\n`;
+      msg += `I would like to book a photography session:\n`;
+      msg += `• Name: ${name}\n`;
+      msg += `• Phone: ${phone}\n`;
+      msg += `• Shoot Type: ${shootType}\n`;
+      msg += `• Preferred Date: ${date}\n`;
+      if (notes) msg += `• Notes: ${notes}\n`;
+      return msg;
+    }
+
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const message = buildWhatsAppMessage();
+      window.open(`https://wa.me/919762163310?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('copy-inquiry-btn').addEventListener('click', () => {
+      const message = buildWhatsAppMessage();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = message;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+
+      const feedback = document.getElementById('copy-feedback');
+      feedback.classList.remove('hidden');
+      setTimeout(() => feedback.classList.add('hidden'), 3500);
+    });
+
+    // Initialize year, date min attribute, and portfolio grid
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    document.getElementById('shoot-date').setAttribute('min', new Date().toISOString().split('T')[0]);
+    renderPortfolioGrid('all');
+  </script>
+</body>
+</html>
